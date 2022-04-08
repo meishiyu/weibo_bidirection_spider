@@ -104,6 +104,7 @@ class WeiboSpider(RedisSpider):
     def parse_info(self, response):
         try:
             jsonids = response.json()
+            self.my_logger.info("正在爬取 {} ".format(response.meta.get('cur_id')))
             for dic in jsonids['data']['cards'][-1]['card_group']:
                 info = WeibospiderItem()
                 info['id'] = response.meta.get('cur_id')
