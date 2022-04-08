@@ -79,9 +79,8 @@ DOWNLOAD_DELAY = 3
 DEFAULT_REQUEST_HEADERS = {
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
     'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8,en-US;q=0.7',
-    'cookie': 'SCF=Ai_BcVZ816ypJQPHm5VCL35FilMAkxRtTg4hVhGDG08r8v5mQfzChjgjdJCoB2Yg2F026R0_JWeUWx6Iui94ttc.; ALF=1650805924; SUB=_2A25PT6qpDeRhGeFJ6lcY8CzFwjmIHXVsszbhrDV6PUJbkdANLVHQkW1NfIY4onHS9IiZJkBuETx-UnRqa6lq82W0; _T_WM=21673967622; MLOGIN=1; WEIBOCN_FROM=1110006030; XSRF-TOKEN=ad4eac; M_WEIBOCN_PARAMS=lfid%3D1076036187512497%26luicode%3D20000174%26uicode%3D20000174; mweibo_short_token=970aa35416'
-    ,'mweibo-pwa': '1',
-    'referer': 'https://m.weibo.cn/profile/6187512497',
+    'cookie': 'SCF=Ai_BcVZ816ypJQPHm5VCL35FilMAkxRtTg4hVhGDG08r8v5mQfzChjgjdJCoB2Yg2F026R0_JWeUWx6Iui94ttc.; ALF=1650805924; SUB=_2A25PT6qpDeRhGeFJ6lcY8CzFwjmIHXVsszbhrDV6PUJbkdANLVHQkW1NfIY4onHS9IiZJkBuETx-UnRqa6lq82W0; _T_WM=21673967622; MLOGIN=1; WEIBOCN_FROM=1110006030; XSRF-TOKEN=ad4eac; M_WEIBOCN_PARAMS=lfid%3D1076036187512497%26luicode%3D20000174%26uicode%3D20000174; mweibo_short_token=970aa35416',
+    'mweibo-pwa': '1',
     'sec-fetch-mode': 'cors',
     'x-requested-with': 'XMLHttpRequest',
     'x-xsrf-token': 'bc54f9'

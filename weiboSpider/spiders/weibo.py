@@ -126,7 +126,7 @@ class WeiboSpider(RedisSpider):
                     try:
                         info['verified_reason'] = dic['user']['verified_reason']
                     except KeyError as e:
-                        self.my_logger.warn("异常用户 {} 有认证标识但无认证原因".format(info['follow_id']))
+                        self.my_logger.warn("异常用户 {} 有认证标识但无认证原因")
                         info['verified_reason'] = 'None'
                 else:
                     info['verified_reason'] = ''
@@ -144,10 +144,10 @@ class WeiboSpider(RedisSpider):
                                              'cur_id': uid,
                                              'f_distance': info['distance']
                                          })
-        except (IndexError) as e:
+        except IndexError as e:
             # 当前请求由于某种未知原因获取响应数据为空，将当前url重新加入队列重新获取响应数据。
             self.my_logger.error(e)
-            self.my_logger.error("{} ||| id为{} 类型: {}".format(response.request.url, info['id']))
+            self.my_logger.error("获取数据为空")
         except TypeError as e :
             self.my_logger.error("当前获取的数据异常")
         except UnicodeDecodeError as e:
