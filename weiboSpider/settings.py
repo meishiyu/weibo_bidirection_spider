@@ -8,7 +8,7 @@
 #     https://docs.scrapy.org/en/latest/topics/spider-middleware.html
 # This cope to design your settings
 # 最大距离即宽搜爬取的深度
-MAX_DIS = 2
+MAX_DIS = 1
 # 当前topic
 TOPIC = '%23本轮疫情已累计786例本土确诊%23'
 # 指定要存储的redis数据库的主机IP
