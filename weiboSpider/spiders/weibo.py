@@ -19,8 +19,7 @@ class WeiboSpider(RedisSpider):
     current_topic = get_project_settings().get('TOPIC')
     count = 0
     redis_key = 'weibo:start_urls'
-    my_logger = Logger("C:\\Users\\My\\Desktop\\weiboSpider\\log.txt")
-
+    my_logger = Logger(".\log.txt")
 
     def start_requests(self):
         for url in self.start_urls:
@@ -37,7 +36,7 @@ class WeiboSpider(RedisSpider):
         try:
             jsonids = response.json()
             url = response.url
-            if response.meta.get('f_distance') == None :
+            if response.meta.get('f_distance') == None:
                 info = WeibospiderItem()
                 info['id'] = jsonids['data']['userInfo']['id']
                 info['follow_nick_name'] = jsonids['data']['userInfo']['screen_name']
@@ -98,8 +97,8 @@ class WeiboSpider(RedisSpider):
         except UnicodeDecodeError as e:
             self.my_logger.warn("未获取到数据原因如下")
             self.my_logger.warn(e)
-
-
+        except KeyError as e:
+            self.my_logger.warn("当前用户信息存在问题")
 
     def parse_info(self, response):
         try:
@@ -113,7 +112,7 @@ class WeiboSpider(RedisSpider):
                     self.f_uid = self.f_uid + str(info['follow_id']) + " "
                 except TypeError:
                     self.my_logger.warn("此次请求未获取到f_uid")
-                except KeyError as e :
+                except KeyError as e:
                     self.my_logger.warn("获取数据异常")
                 info['follow_nick_name'] = dic['user']['screen_name']
                 info['follow_gender'] = dic['user']['gender']
@@ -136,7 +135,7 @@ class WeiboSpider(RedisSpider):
                 yield info
                 uid = str(info['follow_id'])
                 url = 'https://m.weibo.cn/api/container/getIndex?type=uid&value=' + str(info['follow_id'])
-                if info['distance'] <= self.max_dis-1:
+                if info['distance'] <= self.max_dis - 1:
                     self.lastUid = uid
                     yield scrapy.Request(url=url,
                                          callback=self.parse,
@@ -149,7 +148,7 @@ class WeiboSpider(RedisSpider):
             # 当前请求由于某种未知原因获取响应数据为空，将当前url重新加入队列重新获取响应数据。
             self.my_logger.error(e)
             self.my_logger.error("获取数据为空")
-        except TypeError as e :
+        except TypeError as e:
             self.my_logger.error("当前获取的数据异常")
         except UnicodeDecodeError as e:
             self.my_logger.warn("未获取到数据原因如下")
