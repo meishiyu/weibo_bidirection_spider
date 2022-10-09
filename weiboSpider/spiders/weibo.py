@@ -36,7 +36,7 @@ class WeiboSpider(RedisSpider):
         try:
             jsonids = response.json()
             url = response.url
-            if response.meta.get('f_distance') == None:
+            if response.meta.get('f_distance') is None:
                 info = WeibospiderItem()
                 info['id'] = jsonids['data']['userInfo']['id']
                 info['follow_nick_name'] = jsonids['data']['userInfo']['screen_name']
@@ -47,7 +47,7 @@ class WeiboSpider(RedisSpider):
                 info['verified'] = jsonids['data']['userInfo']['verified']
                 info['father'] = 'None'
                 info['distance'] = self.f_distance
-                if info['verified'] == True:
+                if info['verified'] is True:
                     try:
                         info['verified_reason'] = jsonids['data']['userInfo']['verified_reason']
                     except KeyError as e:
@@ -90,10 +90,39 @@ class WeiboSpider(RedisSpider):
                                              'cur_id': uid,
                                              'f_distance': distance,
                                              'count': i,
-                                             'total': (follow_num_page // 20) + 1
+                                             'total': (follow_num_page // 20) + 1,
+                                             'type': "关注",
                                          })
                     if i == (follow_num_page // 20) + 1:
                         self.my_logger.info("uid: {}关注的请求发送完毕".format(uid))
+            # 粉丝
+            follower_num = jsonids['data']['userInfo']['followers_count']
+            if str(follower_num).endswith(('亿', '万')):
+                follower_num_page = 2980
+                # 请求次数为 2980/20+2 = 151
+            else:
+                follower_num_page = int(follow_num)
+                if follower_num_page > 2980:
+                    follower_num_page = 2980
+            if int(follower_num_page) > 0:
+                self.my_logger.info("进行到第{}轮".format(distance))
+                self.my_logger.info("正在爬取{}粉丝的信息".format(uid))
+                for i in range(1, (follower_num_page // 20) + 2):
+                    jsontype = 'fans'
+                    self.url = 'https://m.weibo.cn/api/container/getIndex?containerid=231051_-_' + jsontype + '_-_' + uid + '&page=' + str(
+                        i)
+                    yield scrapy.Request(url=self.url,
+                                         errback=self.error_httpbin,
+                                         callback=self.parse_info,
+                                         meta={
+                                             'cur_id': uid,
+                                             'f_distance': distance,
+                                             'count': i,
+                                             'total': (follower_num_page // 20) + 1,
+                                             'type': "粉丝",
+                                         })
+                    if i == (follower_num_page // 20) + 1:
+                        self.my_logger.info("uid: {}粉丝的请求发送完毕".format(uid))
         except UnicodeDecodeError as e:
             self.my_logger.warn("未获取到数据原因如下")
             self.my_logger.warn(e)
@@ -130,7 +159,7 @@ class WeiboSpider(RedisSpider):
                         info['verified_reason'] = 'None'
                 else:
                     info['verified_reason'] = ''
-                info['type'] = '关注'
+                info['type'] = str(response.meta.get('type'))
                 info['topic'] = self.current_topic
                 yield info
                 uid = str(info['follow_id'])

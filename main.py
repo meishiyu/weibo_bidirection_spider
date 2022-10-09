@@ -6,9 +6,7 @@ import time
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 
-def progressBar():
-    # 可以删，但是
-    # 这个进度条超帅的唉
+def progress_bar():
     scale = 10
     print("start".center(20, "+") + "\n")
     start = time.perf_counter()
@@ -22,5 +20,5 @@ def progressBar():
     print("\n\n" + "启动爬虫".center(20, "+"))
 
 
-progressBar()
+progress_bar()
 execute(['scrapy', 'crawl', 'weibo'])
