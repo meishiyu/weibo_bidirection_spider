@@ -65,7 +65,6 @@ class WeiboSpider(RedisSpider):
             self.f_distance = distance
             uid = str(jsonids['data']['userInfo']['id'])
             follow_num = jsonids['data']['userInfo']['follow_count']
-            print("关注数",follow_num)
             if str(follow_num).endswith(('亿', '万')):
                 follow_num_page = 180
                 # 请求次数为 2980/20+2 = 151
@@ -109,7 +108,6 @@ class WeiboSpider(RedisSpider):
             if follower_since_id_max > 0:
                 self.my_logger.info("进行到第{}轮".format(distance))
                 self.my_logger.info("正在爬取{}粉丝的信息".format(uid))
-                print(follower_since_id_max,"=====")
                 for i in range(0, follower_since_id_max,20):
                     jsontype = 'fans'
                     self.url = 'https://m.weibo.cn/api/container/getIndex?containerid=231051_-_' + jsontype + '_-_' + uid + '&since_id=' + str(
