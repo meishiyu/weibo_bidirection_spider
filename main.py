@@ -21,4 +21,4 @@ def progress_bar():
 
 
 progress_bar()
-execute(['scrapy', 'crawl', 'weibo'])
+execute(['scrapy', 'crawl', 'weiboFeeder01'])
