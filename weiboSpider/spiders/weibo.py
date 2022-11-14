@@ -35,7 +35,6 @@ class WeiboSpider(RedisSpider):
     def parse(self, response):
         try:
             jsonids = response.json()
-            url = response.url
             if response.meta.get('f_distance') is None:
                 info = WeibospiderItem()
                 info['id'] = str(jsonids['data']['userInfo']['id'])
@@ -66,7 +65,7 @@ class WeiboSpider(RedisSpider):
             self.f_distance = distance
             uid = str(jsonids['data']['userInfo']['id'])
             follow_num = jsonids['data']['userInfo']['follow_count']
-
+            print("关注数",follow_num)
             if str(follow_num).endswith(('亿', '万')):
                 follow_num_page = 180
                 # 请求次数为 2980/20+2 = 151
@@ -104,15 +103,15 @@ class WeiboSpider(RedisSpider):
                 follower_since_id_max = 5000
                 # 请求次数最大为 5000
             else:
-                follower_since_id_max = int(follow_num)
+                follower_since_id_max = int(follower_num)
                 if follower_since_id_max > 5000:
                     follower_since_id_max = 5000
             if follower_since_id_max > 0:
                 self.my_logger.info("进行到第{}轮".format(distance))
                 self.my_logger.info("正在爬取{}粉丝的信息".format(uid))
-                for i in range(0, (follower_since_id_max // 20) + 1,20):
+                print(follower_since_id_max,"=====")
+                for i in range(0, follower_since_id_max,20):
                     jsontype = 'fans'
-                    print(i)
                     self.url = 'https://m.weibo.cn/api/container/getIndex?containerid=231051_-_' + jsontype + '_-_' + uid + '&since_id=' + str(
                         i)
                     yield scrapy.Request(url=self.url,
@@ -136,12 +135,12 @@ class WeiboSpider(RedisSpider):
     def parse_info(self, response):
         try:
             jsonids = response.json()
-            self.my_logger.info("正在爬取 {} ".format(response.meta.get('cur_id')))
+            self.my_logger.info("正在爬取 {} ".format(response.meta.get('cur_id'))+response.meta.get('type'))
             for dic in jsonids['data']['cards'][-1]['card_group']:
                 info = WeibospiderItem()
                 info['id'] = response.meta.get('cur_id')
                 try:
-                    info['follow_id'] = dic['user']['id']
+                    info['follow_id'] = str(dic['user']['id'])
                     self.f_uid = self.f_uid + str(info['follow_id']) + " "
                 except TypeError:
                     self.my_logger.warn("此次请求未获取到f_uid")
