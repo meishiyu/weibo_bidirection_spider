@@ -8,4 +8,4 @@ COPY . .
 # install requirements.txt
 RUN pip install -r requirements.txt
   
-CMD scrapy crawl weibo
+CMD scrapy crawl weiboFeeder01
