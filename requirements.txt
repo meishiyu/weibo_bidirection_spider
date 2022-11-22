@@ -2,3 +2,4 @@ itemadapter==0.4.0
 Scrapy==2.5.1
 scrapy_redis==0.7.2
 Twisted==21.7.0
+pyOpenSSL==22.0.0
